@@ -16,7 +16,7 @@
 body{font-family:system-ui,"Noto Sans Telugu","Noto Naskh Arabic",sans-serif;background:#F2F6FC;color:#12243A;min-height:100vh}
 #app{max-width:420px;margin:0 auto;min-height:100vh;background:#F2F6FC;display:flex;flex-direction:column}
 .top{background:linear-gradient(160deg,#1565C0,#0D47A1);color:#fff;text-align:center;padding:36px 20px 40px;border-radius:0 0 28px 28px}
-.logo{width:84px;height:84px;margin:0 auto 14px;border:3px dashed #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.logo{width:128px;height:128px;margin:0 auto 14px;display:block;border-radius:50%;object-fit:contain}
 h1{font-size:22px}.top p{opacity:.9;margin-top:4px}
 .box{padding:20px;display:flex;flex-direction:column;gap:12px}
 label{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
@@ -67,7 +67,7 @@ function msg(text, bad) { const m = $("msg"); if (m) { m.className = bad ? "err"
 
 /* ---------- Login ---------- */
 function loginView(message) {
-  app.innerHTML = `<div class="top"><div class="logo">Logo</div><h1>ZPHS Girls Shadnagar</h1><p>Shadnagar, Telangana</p></div>
+  app.innerHTML = `<div class="top"><img class="logo" src="logo.png" alt="ZPHS Girls Shadnagar"><h1>ZPHS Girls Shadnagar</h1><p>Shadnagar, Telangana</p></div>
   <div class="box"><div><label for="sid">School ID</label><input id="sid" autocapitalize="characters" autocomplete="username"></div>
   <div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div>
   <button id="go">Login</button><p class="err" id="err">${esc(message || "")}</p></div>`;
@@ -102,7 +102,7 @@ async function homeView() {
   basicView(p);
 }
 function basicView(p) {
-  app.innerHTML = `<div class="top"><div class="logo">Logo</div><h1>${esc(p.full_name)}</h1><p>${esc(ROLE[p.role])} &middot; ${esc(p.school_id)}</p></div>
+  app.innerHTML = `<div class="top"><img class="logo" src="logo.png" alt="ZPHS Girls Shadnagar"><h1>${esc(p.full_name)}</h1><p>${esc(ROLE[p.role])} &middot; ${esc(p.school_id)}</p></div>
   <div class="box"><div class="card"><b>Login works.</b><p><small>Your ${esc(ROLE[p.role].toLowerCase())} dashboard is coming in the next version.</small></p></div>
   <button class="ghost" id="out">Log out</button></div>`;
   $("out").onclick = logout;
